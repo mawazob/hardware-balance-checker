@@ -14,27 +14,47 @@ BALANCES = {
 }
 
 HOME_PAGE = """
-<!doctype html>
-<html>
-<head>
-    <title>{{ shop_name }}</title>
-</head>
-<body>
-    <h1>{{ shop_name }}</h1>
-    <p>Type a customer name to see how much they owe.</p>
-    <form action="/api/balance" method="get">
-        <input type="text" name="name" placeholder="Customer name" required>
-        <button type="submit">Search</button>
-    </form>
-</body>
-</html>
-"""
+    <!doctype html>
+    <html>
+    <head>
+        <title>{{ shop_name }}</title>
+    </head>
+    <body>
+        <h1>{{ shop_name }}</h1>
+        <p>Type a customer name to see how much they owe.</p>
+        <form id="search-form">
+            <input type="text" id="name-input" placeholder="Customer name" required>
+            <button type="submit">Search</button>
+        </form>
 
+        <p id="result"></p>
+
+        <script>
+            const form = document.getElementById("search-form");
+            const input = document.getElementById("name-input");
+            const result = document.getElementById("result");
+
+            form.addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                const name = input.value;
+                const response = await fetch("/api/balance?name=" + encodeURIComponent(name));
+                const data = await response.json();
+
+                if (response.ok) {
+                    result.textContent = data.customer + " owes KES " + data.balance;
+                } else {
+                    result.textContent = data.error;
+                }
+            });
+        </script>
+    </body>
+    </html>
+"""
 
 @app.route("/")
 def home():
     return render_template_string(HOME_PAGE, shop_name=SHOP_NAME)
-
 
 @app.route("/api/balance")
 def balance():
@@ -49,7 +69,6 @@ def balance():
         return jsonify({"error": f"No customer found named '{name}'"}), 404
 
     return jsonify({"customer": name, "balance": amount})
-
 
 if __name__ == "__main__":
     app.run(debug=True)

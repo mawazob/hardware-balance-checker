@@ -6,7 +6,8 @@ A simple Flask app for a hardware shop in Eldoret that sells on credit. The owne
 
 - Home page with the shop name and a search form
 - Balance lookup by customer name (not case-sensitive)
-- JSON endpoint at `/balance` for the lookup
+- JSON endpoint at `/api/balance` for the lookup
+- Results shown on the home page without leaving it (the page calls the API with JavaScript)
 - Clear error messages for missing or unknown names
 
 ### Requirements
@@ -37,6 +38,19 @@ A simple Flask app for a hardware shop in Eldoret that sells on credit. The owne
 | `/` | Home page with the shop name and search form |
 | `/api/balance?name=<customer name>` | Returns the customer's balance as JSON |
 
+### Usage
+
+There are two ways to check a customer's balance:
+
+1. **Search box:** open the home page (http://127.0.0.1:5000/), type the customer's name (for example, `Alice Atieno`) and click Search. The balance appears on the page. Names are not case-sensitive.
+2. **URL query:** add the name to the address in your browser:
+
+   ```
+   http://127.0.0.1:5000/api/balance?name=Alice Atieno
+   ```
+
+   This returns the balance as JSON.
+
 **— Example**
 
 Request:
@@ -65,7 +79,7 @@ Response:
 
 ### Pricing
 
-For a hardware shop owner who needs a similar but customized tool, I charge a one-time setup fee of USD 80. 
+For a hardware shop owner who needs a similar but customized tool, I charge a one-time setup fee of KES 10,000. 
 
 ### Notes
 
