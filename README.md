@@ -6,6 +6,7 @@ A simple Flask app for a hardware shop in Eldoret that sells on credit. The owne
 
 - Home page with the shop name and a search form
 - Balance lookup by customer name (not case-sensitive)
+- Balances stored in a SQLite database
 - JSON endpoint at `/api/balance` for the lookup
 - Results shown on the home page without leaving it (the page calls the API with JavaScript)
 - Clear error messages for missing or unknown names
@@ -23,13 +24,17 @@ A simple Flask app for a hardware shop in Eldoret that sells on credit. The owne
    pip install flask
    ```
 
-2. Run the app:
+2. Create the database with sample customers:
+
+python seed.py
+
+3. Run the app:
 
    ```
    python app.py
    ```
 
-3. Open `http://127.0.0.1:5000` in your browser.
+4. Open `http://127.0.0.1:5000` in your browser.
 
 ### Routes
 
@@ -42,7 +47,7 @@ A simple Flask app for a hardware shop in Eldoret that sells on credit. The owne
 
 There are two ways to check a customer's balance:
 
-1. **Search box:** open the home page (http://127.0.0.1:5000/), type the customer's name (for example, `Alice Atieno`) and click Search. The balance appears on the page. Names are not case-sensitive.
+1. **Search box:** open the home page `http://127.0.0.1:5000/`, type the customer's name (for example, `Alice Atieno`) and click Search. The balance appears on the page. Names are not case-sensitive.
 2. **URL query:** add the name to the address in your browser:
 
    ```
@@ -75,7 +80,7 @@ Response:
 ### Customizing
 
 - **Shop name:** change `SHOP_NAME` at the top of `app.py`.
-- **Customers and balances:** edit the `BALANCES` dictionary in `app.py`. Use lowercase names, with amounts in KES.
+- **Customers and transactions:** edit the sample data in seed.py, delete shop.db, and run python seed.py again.
 
 ### Pricing
 
@@ -83,7 +88,7 @@ For a hardware shop owner who needs a similar but customized tool, I charge a on
 
 ### Notes
 
-Balances are currently sample data stored in the code, so they reset whenever the app restarts. A future step is to store them in a file or database so customers can be added and updated.
+Customer data is stored in shop.db (not pushed to GitHub). The sample data is for testing only.
 
 ## By
 

@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+    <title>{{ shop_name }}</title>
+</head>
+<body>
+    <h1>{{ shop_name }}</h1>
+    <p>Type a customer name to see how much they owe.</p>
+    <form id="search-form">
+        <input type="text" id="name-input" placeholder="Customer name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
