@@ -17,6 +17,27 @@ const customerSelects = [
 
 // ---------- Helpers ----------
 
+// 15850 becomes "15,850".
+function formatAmount(amount) {
+    return Number(amount).toLocaleString("en-KE");
+}
+
+// "Frank Mbui owes KES 4,500". After a change, "justChanged" gives "now owes".
+function describeBalance(name, balance, justChanged) {
+    const verb = justChanged ? "now owes" : "owes";
+
+    if (balance === 0) {
+        return name + " " + verb + " nothing";
+    }
+    return name + " " + verb + " KES " + formatAmount(balance);
+}
+
+// Show text in a message paragraph. Errors get the "is-error" class, which the CSS colors red.
+function showMessage(element, text, isError) {
+    element.textContent = text;
+    element.classList.toggle("is-error", isError);
+}
+
 // Send JSON to the backend and return { ok, data }.
 async function postJson(url, body) {
     try {
@@ -39,6 +60,17 @@ async function loadCustomers() {
 
     // The table. textContent (not innerHTML) keeps typed names from being read as HTML.
     customersBody.replaceChildren();
+
+    if (customers.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 2;
+        cell.className = "empty";
+        cell.textContent = "No customers yet. Add the first one to get started.";
+        row.append(cell);
+        customersBody.append(row);
+    }
+
     for (const customer of customers) {
         const row = document.createElement("tr");
 
@@ -46,7 +78,10 @@ async function loadCustomers() {
         nameCell.textContent = customer.customer;
 
         const balanceCell = document.createElement("td");
-        balanceCell.textContent = customer.balance;
+        balanceCell.textContent = formatAmount(customer.balance);
+        if (customer.balance === 0) {
+            balanceCell.classList.add("is-settled");
+        }
 
         row.append(nameCell, balanceCell);
         customersBody.append(row);
@@ -89,12 +124,15 @@ function setupTransactionForm(prefix, url) {
         });
 
         if (result.ok) {
-            message.textContent =
-                result.data.customer + " now owes KES " + result.data.balance;
+            showMessage(
+                message,
+                describeBalance(result.data.customer, result.data.balance, true),
+                false
+            );
             amountInput.value = "";
             await loadCustomers();
         } else {
-            message.textContent = result.data.error;
+            showMessage(message, result.data.error, true);
         }
     });
 }
@@ -110,9 +148,9 @@ searchForm.addEventListener("submit", async function (event) {
     const data = await response.json();
 
     if (response.ok) {
-        searchResult.textContent = data.customer + " owes KES " + data.balance;
+        showMessage(searchResult, describeBalance(data.customer, data.balance, false), false);
     } else {
-        searchResult.textContent = data.error;
+        showMessage(searchResult, data.error, true);
     }
 });
 
@@ -125,11 +163,11 @@ customerForm.addEventListener("submit", async function (event) {
     const result = await postJson("/api/customers", { name: customerNameInput.value });
 
     if (result.ok) {
-        customerMessage.textContent = "Added " + result.data.customer;
+        showMessage(customerMessage, "Added " + result.data.customer, false);
         customerNameInput.value = "";
         await loadCustomers();
     } else {
-        customerMessage.textContent = result.data.error;
+        showMessage(customerMessage, result.data.error, true);
     }
 });
 

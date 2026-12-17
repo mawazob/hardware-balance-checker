@@ -1,54 +1,95 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ shop_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>{{ shop_name }}</h1>
+    <header class="fascia">
+        <div class="wrap">
+            <h1>{{ shop_name }}</h1>
+            <p>Customer balances</p>
+        </div>
+    </header>
 
-    <h2>Check a balance</h2>
-    <p>Type a customer name to see how much they owe.</p>
-    <form id="search-form">
-        <input type="text" id="name-input" placeholder="Customer name" required>
-        <button type="submit">Search</button>
-    </form>
-    <p id="result"></p>
+    <main class="wrap">
+        <section class="lookup" aria-labelledby="lookup-title">
+            <h2 id="lookup-title">Check a balance</h2>
+            <form id="search-form" class="lookup-form">
+                <label for="name-input" class="visually-hidden">Customer name</label>
+                <input type="text" id="name-input" placeholder="Type a customer name" autocomplete="off" required>
+                <button type="submit">Search</button>
+            </form>
+            <p id="result" class="message message-result" aria-live="polite"></p>
+        </section>
 
-    <h2>Add a customer</h2>
-    <form id="customer-form">
-        <input type="text" id="customer-name" placeholder="Customer name" required>
-        <button type="submit">Add customer</button>
-    </form>
-    <p id="customer-message"></p>
+        <div class="layout">
+            <div class="actions">
+                <section class="action action-add" aria-labelledby="add-title">
+                    <h2 id="add-title">Add a customer</h2>
+                    <form id="customer-form">
+                        <div class="field">
+                            <label for="customer-name">Name</label>
+                            <input type="text" id="customer-name" placeholder="For example, Jane Wambui" maxlength="{{ max_name_length }}" autocomplete="off" required>
+                        </div>
+                        <button type="submit">Add customer</button>
+                    </form>
+                    <p id="customer-message" class="message" aria-live="polite"></p>
+                </section>
 
-    <h2>Record credit</h2>
-    <p>Goods taken on credit. This increases what the customer owes.</p>
-    <form id="credit-form">
-        <select id="credit-customer" required></select>
-        <input type="number" id="credit-amount" placeholder="Amount (KES)" min="1" step="1" required>
-        <button type="submit">Record credit</button>
-    </form>
-    <p id="credit-message"></p>
+                <section class="action action-credit" aria-labelledby="credit-title">
+                    <h2 id="credit-title">Record credit</h2>
+                    <p class="hint">Goods taken on credit. The customer owes more.</p>
+                    <form id="credit-form">
+                        <div class="field">
+                            <label for="credit-customer">Customer</label>
+                            <select id="credit-customer" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="credit-amount">Amount (KES)</label>
+                            <input type="number" id="credit-amount" inputmode="numeric" min="1" max="{{ max_amount }}" step="1" required>
+                        </div>
+                        <button type="submit">Record credit</button>
+                    </form>
+                    <p id="credit-message" class="message" aria-live="polite"></p>
+                </section>
 
-    <h2>Record payment</h2>
-    <p>Money received. This reduces what the customer owes.</p>
-    <form id="payment-form">
-        <select id="payment-customer" required></select>
-        <input type="number" id="payment-amount" placeholder="Amount (KES)" min="1" step="1" required>
-        <button type="submit">Record payment</button>
-    </form>
-    <p id="payment-message"></p>
+                <section class="action action-payment" aria-labelledby="payment-title">
+                    <h2 id="payment-title">Record payment</h2>
+                    <p class="hint">Money received. The customer owes less.</p>
+                    <form id="payment-form">
+                        <div class="field">
+                            <label for="payment-customer">Customer</label>
+                            <select id="payment-customer" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="payment-amount">Amount (KES)</label>
+                            <input type="number" id="payment-amount" inputmode="numeric" min="1" max="{{ max_amount }}" step="1" required>
+                        </div>
+                        <button type="submit">Record payment</button>
+                    </form>
+                    <p id="payment-message" class="message" aria-live="polite"></p>
+                </section>
+            </div>
 
-    <h2>All customers</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>Customer</th>
-                <th>Balance (KES)</th>
-            </tr>
-        </thead>
-        <tbody id="customers-body"></tbody>
-    </table>
+            <section class="ledger" aria-labelledby="ledger-title">
+                <h2 id="ledger-title">All customers</h2>
+                <div class="ledger-scroll" role="region" aria-label="List of customers and balances" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Balance (KES)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customers-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
