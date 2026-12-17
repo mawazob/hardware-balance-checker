@@ -5,13 +5,50 @@
 </head>
 <body>
     <h1>{{ shop_name }}</h1>
+
+    <h2>Check a balance</h2>
     <p>Type a customer name to see how much they owe.</p>
     <form id="search-form">
         <input type="text" id="name-input" placeholder="Customer name" required>
         <button type="submit">Search</button>
     </form>
-
     <p id="result"></p>
+
+    <h2>Add a customer</h2>
+    <form id="customer-form">
+        <input type="text" id="customer-name" placeholder="Customer name" required>
+        <button type="submit">Add customer</button>
+    </form>
+    <p id="customer-message"></p>
+
+    <h2>Record credit</h2>
+    <p>Goods taken on credit. This increases what the customer owes.</p>
+    <form id="credit-form">
+        <select id="credit-customer" required></select>
+        <input type="number" id="credit-amount" placeholder="Amount (KES)" min="1" step="1" required>
+        <button type="submit">Record credit</button>
+    </form>
+    <p id="credit-message"></p>
+
+    <h2>Record payment</h2>
+    <p>Money received. This reduces what the customer owes.</p>
+    <form id="payment-form">
+        <select id="payment-customer" required></select>
+        <input type="number" id="payment-amount" placeholder="Amount (KES)" min="1" step="1" required>
+        <button type="submit">Record payment</button>
+    </form>
+    <p id="payment-message"></p>
+
+    <h2>All customers</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Balance (KES)</th>
+            </tr>
+        </thead>
+        <tbody id="customers-body"></tbody>
+    </table>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
